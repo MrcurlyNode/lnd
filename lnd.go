@@ -1007,10 +1007,7 @@ func createWalletUnlockerService(cfg *Config) *walletunlocker.UnlockerService {
 		cfg.AdminMacPath, cfg.ReadMacPath, cfg.InvoiceMacPath,
 	}
 
-	return walletunlocker.New(
-		cfg.ActiveNetParams.Params, macaroonFiles,
-		cfg.ResetWalletTransactions, nil,
-	)
+	return walletunlocker.New(cfg.ActiveNetParams.Params, macaroonFiles)
 }
 
 // startGrpcListen starts the GRPC server on the passed listeners.
